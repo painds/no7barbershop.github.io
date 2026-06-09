@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NO7 Barber Shop | Modern Erkek Bakımının Yeni Adresi</title>
+    <meta name="description" content="Premium hizmet anlayışıyla modern erkek saç kesimi, sakal tasarımı ve cilt bakımı. Hemen online randevu alın.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#0F3D2E',
+                            dark: '#0a291e',
+                            light: '#185f47'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* iOS Glassmorphism & Animations */
+        :root {
+            --glass-bg-light: rgba(255, 255, 255, 0.75);
+            --glass-border-light: rgba(255, 255, 255, 0.4);
+            --glass-bg-dark: rgba(15, 61, 46, 0.6);
+            --glass-border-dark: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .glass {
+            background: var(--glass-bg-light);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border-light);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark .glass {
+            background: var(--glass-bg-dark);
+            border: 1px solid var(--glass-border-dark);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .dark .glass-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: #0F3D2E;
+            box-shadow: 0 0 0 3px rgba(15, 61, 46, 0.2);
+        }
+
+        .dark .glass-input:focus {
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scrollbar Gizleme (iOS tarzı yatay kaydırma için) */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Başarı Animasyonu */
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .success-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .success-card {
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .success-overlay.show .success-card {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#081f18] dark:text-slate-100 transition-colors duration-500 selection:bg-brand selection:text-white">
+
+    <nav class="fixed w-full z-50 top-0 px-4 py-3 transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto glass rounded-full px-6 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tighter text-brand dark:text-white">
+                NO<span class="font-light">7</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-8 font-medium text-sm">
+                <a href="#hizmetler" class="hover:text-brand dark:hover:text-gray-300 transition-colors">Hizmetler</a>
+                <a href="#galeri" class="hover:text-brand dark:hover:text-gray-300 transition-colors">Galeri</a>
+                <a href="#yorumlar" class="hover:text-brand dark:hover:text-gray-300 transition-colors">Yorumlar</a>
+                <a href="#iletisim" class="hover:text-brand dark:hover:text-gray-300 transition-colors">İletişim</a>
+                <a href="#randevu" class="bg-brand text-white px-5 py-2 rounded-full hover:bg-brand-light transition-colors shadow-lg shadow-brand/30">Randevu Al</a>
+                
+                <button id="themeToggle" class="w-10 h-10 flex items-center justify-center rounded-full glass hover:scale-105 transition-transform">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                </button>
+            </div>
+
+            <div class="md:hidden flex items-center gap-4">
+                <button id="themeToggleMobile" class="w-10 h-10 flex items-center justify-center rounded-full glass">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                </button>
+                <button id="mobileMenuBtn" class="text-2xl focus:outline-none">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobileMenu" class="hidden absolute top-20 left-4 right-4 glass rounded-3xl p-6 flex-col space-y-4 shadow-2xl">
+            <a href="#hizmetler" class="text-lg font-medium border-b border-gray-200 dark:border-gray-700 pb-2">Hizmetler</a>
+            <a href="#galeri" class="text-lg font-medium border-b border-gray-200 dark:border-gray-700 pb-2">Galeri</a>
+            <a href="#iletisim" class="text-lg font-medium border-b border-gray-200 dark:border-gray-700 pb-2">İletişim</a>
+            <a href="#randevu" class="bg-brand text-white text-center py-3 rounded-2xl font-medium mt-2">Randevu Oluştur</a>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Barber Background" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-b from-brand/80 via-brand/60 to-slate-50 dark:to-[#081f18]"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto reveal">
+            <span class="px-4 py-1.5 rounded-full glass text-white text-sm font-medium tracking-wide mb-6 inline-block">Premium Bakım Deneyimi</span>
+            <h1 class="text-6xl md:text-8xl font-bold text-white mb-6 tracking-tighter drop-shadow-lg">
+                NO7 <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Barber Shop</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-10 font-light">Modern erkek bakımının yeni adresi.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#randevu" class="bg-white text-brand px-8 py-4 rounded-full font-semibold text-lg hover:scale-105 transition-transform shadow-xl shadow-black/20">
+                    Randevu Oluştur
+                </a>
+                <a href="#hizmetler" class="glass text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all">
+                    Hizmetlerimizi İncele
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-8">
+                <div class="glass p-6 rounded-3xl text-center reveal flex flex-col items-center">
+                    <div class="w-16 h-16 bg-brand/10 dark:bg-white/10 rounded-full flex items-center justify-center text-brand dark:text-white text-2xl mb-4">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <h3 class="font-semibold text-sm md:text-base">Profesyonel Ekip</h3>
+                </div>
+                <div class="glass p-6 rounded-3xl text-center reveal flex flex-col items-center transition-delay-100">
+                    <div class="w-16 h-16 bg-brand/10 dark:bg-white/10 rounded-full flex items-center justify-center text-brand dark:text-white text-2xl mb-4">
+                        <i class="fa-solid fa-spray-can-sparkles"></i>
+                    </div>
+                    <h3 class="font-semibold text-sm md:text-base">Hijyenik Ortam</h3>
+                </div>
+                <div class="glass p-6 rounded-3xl text-center reveal flex flex-col items-center transition-delay-200">
+                    <div class="w-16 h-16 bg-brand/10 dark:bg-white/10 rounded-full flex items-center justify-center text-brand dark:text-white text-2xl mb-4">
+                        <i class="fa-regular fa-calendar-check"></i>
+                    </div>
+                    <h3 class="font-semibold text-sm md:text-base">Kolay Randevu</h3>
+                </div>
+                <div class="glass p-6 rounded-3xl text-center reveal flex flex-col items-center transition-delay-300">
+                    <div class="w-16 h-16 bg-brand/10 dark:bg-white/10 rounded-full flex items-center justify-center text-brand dark:text-white text-2xl mb-4">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h3 class="font-semibold text-sm md:text-base">Premium Hizmet</h3>
+                </div>
+                <div class="glass p-6 rounded-3xl text-center reveal flex flex-col items-center transition-delay-400 col-span-2 md:col-span-1">
+                    <div class="w-16 h-16 bg-brand/10 dark:bg-white/10 rounded-full flex items-center justify-center text-brand dark:text-white text-2xl mb-4">
+                        <i class="fa-solid fa-face-smile"></i>
+                    </div>
+                    <h3 class="font-semibold text-sm md:text-base">%100 Memnuniyet</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hizmetler" class="py-24 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Hizmetlerimiz</h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg">Size özel tasarlanmış premium bakım paketleri</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass p-8 rounded-[2rem] hover:-translate-y-2 transition-transform duration-300 reveal group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-brand text-white rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-scissors"></i>
+                        </div>
+                        <span class="text-xl font-bold">450 ₺</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Saç Kesimi</h3>
+                    <p class="text-gray-500 dark:text-gray-400 mb-4 text-sm">Kişisel yüz hatlarınıza uygun, modern ve klasik kesim teknikleri.</p>
+                    <div class="flex items-center text-xs font-medium text-brand dark:text-brand-light">
+                        <i class="fa-regular fa-clock mr-2"></i> 45 Dakika
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-[2rem] hover:-translate-y-2 transition-transform duration-300 reveal group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-brand text-white rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-hand-sparkles"></i>
+                        </div>
+                        <span class="text-xl font-bold">250 ₺</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Sakal Tasarımı</h3>
+                    <p class="text-gray-500 dark:text-gray-400 mb-4 text-sm">Sıcak havlu kompresi ile detaylı sakal şekillendirme ve tıraş.</p>
+                    <div class="flex items-center text-xs font-medium text-brand dark:text-brand-light">
+                        <i class="fa-regular fa-clock mr-2"></i> 30 Dakika
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-[2rem] hover:-translate-y-2 transition-transform duration-300 reveal group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-brand text-white rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-spa"></i>
+                        </div>
+                        <span class="text-xl font-bold">350 ₺</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Cilt Bakımı</h3>
+                    <p class="text-gray-500 dark:text-gray-400 mb-4 text-sm">Siyah nokta temizliği, peeling ve nemlendirici maske uygulaması.</p>
+                    <div class="flex items-center text-xs font-medium text-brand dark:text-brand-light">
+                        <i class="fa-regular fa-clock mr-2"></i> 30 Dakika
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-[2rem] hover:-translate-y-2 transition-transform duration-300 reveal group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-brand text-white rounded-2xl flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-child"></i>
+                        </div>
+                        <span class="text-xl font-bold">300 ₺</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Çocuk Saç Kesimi</h3>
+                    <p class="text-gray-500 dark:text-gray-400 mb-4 text-sm">Minik misafirlerimiz için eğlenceli ve özenli saç kesimi.</p>
+                    <div class="flex items-center text-xs font-medium text-brand dark:text-brand-light">
+                        <i class="fa-regular fa-clock mr-2"></i> 30 Dakika
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-[2rem] hover:-translate-y-2 transition-transform duration-300 reveal group md:col-span-2 lg:col-span-2 bg-gradient-to-br from-brand to-[#0a291e] text-white border-none shadow-2xl">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center h-full">
+                        <div>
+                            <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 inline-block">VIP Deneyim</span>
+                            <h3 class="text-3xl font-bold mb-2">Premium Paket</h3>
+                            <p class="text-gray-300 mb-4 max-w-md text-sm">Saç kesimi, sakal tasarımı, detaylı cilt bakımı, saç yıkama ve masaj içeren tam bakım paketi.</p>
+                            <div class="flex items-center text-xs font-medium text-white/80">
+                                <i class="fa-regular fa-clock mr-2"></i> 1 Saat 30 Dakika
+                            </div>
+                        </div>
+                        <div class="mt-6 md:mt-0 flex flex-col items-end">
+                            <span class="text-4xl font-bold mb-4">900 ₺</span>
+                            <a href="#randevu" class="bg-white text-brand px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">Randevu Al</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="randevu" class="py-24 px-4 relative">
+        <div class="absolute inset-0 bg-brand opacity-5 dark:opacity-20 z-0"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="glass p-8 md:p-12 rounded-[2.5rem] reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-3">Randevu Oluştur</h2>
+                    <p class="text-gray-500 dark:text-gray-400">Sıra beklemeden yerinizi ayırtın.</p>
+                </div>
+
+                <form id="bookingForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold pl-2">İsim Soyisim</label>
+                            <input type="text" required class="w-full px-5 py-4 rounded-2xl glass-input" placeholder="Adınız Soyadınız">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold pl-2">Telefon Numarası</label>
+                            <input type="tel" required class="w-full px-5 py-4 rounded-2xl glass-input" placeholder="0 (5XX) XXX XX XX">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold pl-2">Tarih</label>
+                            <input type="date" required class="w-full px-5 py-4 rounded-2xl glass-input text-gray-700 dark:text-gray-200">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold pl-2">Saat</label>
+                            <select required class="w-full px-5 py-4 rounded-2xl glass-input text-gray-700 dark:text-gray-200 appearance-none">
+                                <option value="" disabled selected>Saat Seçiniz</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold pl-2">Hizmet</label>
+                            <select required class="w-full px-5 py-4 rounded-2xl glass-input text-gray-700 dark:text-gray-200 appearance-none">
+                                <option value="" disabled selected>Hizmet Seçiniz</option>
+                                <option value="sac">Saç Kesimi</option>
+                                <option value="sakal">Sakal Tasarımı</option>
+                                <option value="cilt">Cilt Bakımı</option>
+                                <option value="premium">Premium Paket</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold pl-2">Berber</label>
+                            <select class="w-full px-5 py-4 rounded-2xl glass-input text-gray-700 dark:text-gray-200 appearance-none">
+                                <option value="farketmez">Farketmez</option>
+                                <option value="ahmet">Ahmet Usta</option>
+                                <option value="mehmet">Mehmet Usta</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full mt-8 bg-brand text-white py-4 rounded-2xl font-bold text-lg hover:bg-brand-light transition-colors shadow-lg shadow-brand/30 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check"></i> Randevuyu Onayla
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri" class="py-24 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Galeri</h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg">Öncesi ve sonrası çalışmalarımız</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="group relative rounded-3xl overflow-hidden aspect-[4/5] reveal">
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80" alt="Galeri 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-medium">Saç & Sakal Tasarımı</p>
+                    </div>
+                </div>
+                <div class="group relative rounded-3xl overflow-hidden aspect-[4/5] reveal lg:translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80" alt="Galeri 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-medium">Modern Kesim</p>
+                    </div>
+                </div>
+                <div class="group relative rounded-3xl overflow-hidden aspect-[4/5] reveal">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="Galeri 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-medium">Klasik Kesim</p>
+                    </div>
+                </div>
+                <div class="group relative rounded-3xl overflow-hidden aspect-[4/5] reveal lg:translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=800&q=80" alt="Galeri 4" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-medium">Sakal Şekillendirme</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="yorumlar" class="py-24 px-4 overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Müşteri Yorumları</h2>
+                <p class="text-gray-500 dark:text-gray-400 text-lg">Bizi tercih edenlerin deneyimleri</p>
+            </div>
+
+            <div class="flex overflow-x-auto gap-6 pb-8 hide-scrollbar snap-x reveal">
+                <div class="min-w-[300px] md:min-w-[400px] glass p-8 rounded-[2rem] snap-center">
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 mb-6 line-clamp-4">"İçeri girdiğiniz andan itibaren premium bir hizmet alacağınızı hissediyorsunuz. Çalışanlar çok profesyonel ve güler yüzlü. Saç kesimimden çok memnun kaldım."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-brand to-brand-light rounded-full flex items-center justify-center text-white font-bold">C</div>
+                        <div>
+                            <h4 class="font-bold">Caner Y.</h4>
+                            <p class="text-xs text-gray-500">Google Yorumu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] glass p-8 rounded-[2rem] snap-center">
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 mb-6 line-clamp-4">"Online randevu sistemi harika çalışıyor, hiç sıra beklemedim. Cilt bakımı ve saç kesimi paketi aldım, kullandıkları ürünler çok kaliteli."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold">M</div>
+                        <div>
+                            <h4 class="font-bold">Murat K.</h4>
+                            <p class="text-xs text-gray-500">Google Yorumu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] glass p-8 rounded-[2rem] snap-center">
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 mb-6 line-clamp-4">"İstanbul'da gittiğim en temiz ve şık berber dükkanı. İşlerini gerçekten severek ve profesyonelce yapıyorlar. Kesinlikle tavsiye ederim."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white font-bold">B</div>
+                        <div>
+                            <h4 class="font-bold">Burak T.</h4>
+                            <p class="text-xs text-gray-500">Google Yorumu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="iletisim" class="py-24 px-4 bg-white dark:bg-[#061611]">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="text-4xl font-bold mb-6">İletişim</h2>
+                    <p class="text-gray-500 dark:text-gray-400 mb-8">Bize ulaşın veya randevu için hemen arayın.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 glass rounded-2xl flex items-center justify-center text-brand dark:text-white shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Adres</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Esenler, İstanbul, Türkiye<br>Merkez Mahallesi, Barber Sokak No:7</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 glass rounded-2xl flex items-center justify-center text-brand dark:text-white shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Telefon</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">+90 (555) 123 45 67</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 glass rounded-2xl flex items-center justify-center text-brand dark:text-white shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">WhatsApp Randevu Hattı</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">+90 (555) 123 45 67</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 glass rounded-2xl flex items-center justify-center text-brand dark:text-white shrink-0">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Çalışma Saatleri</h4>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm">Hafta İçi: 09:00 - 21:00<br>Hafta Sonu: 10:00 - 20:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h-[400px] glass rounded-[2.5rem] overflow-hidden p-2 reveal">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48144.381373515865!2d28.84157795!3d41.047514!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab0b09f4b0059%3A0xc00f073289873d6e!2sEsenler%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1689254321000!5m2!1str!2str" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; border-radius: 2rem;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand dark:bg-[#04120e] text-white py-12 px-4 rounded-t-[3rem] mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <a href="#" class="text-3xl font-bold tracking-tighter mb-2 block">
+                    NO<span class="font-light">7</span>
+                </a>
+                <p class="text-brand-light text-sm">Modern erkek bakımının yeni adresi.</p>
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-12 pt-8 border-t border-white/10 text-center text-sm text-white/50">
+            &copy; 2026 NO7 Barber Shop. Tüm hakları saklıdır.
+        </div>
+    </footer>
+
+    <div id="successOverlay" class="success-overlay">
+        <div class="success-card glass p-8 rounded-[2rem] max-w-sm w-full mx-4 text-center bg-white dark:bg-[#081f18]">
+            <div class="w-20 h-20 bg-green-500 text-white rounded-full flex items-center justify-center text-4xl mx-auto mb-6 shadow-lg shadow-green-500/40">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">Randevu Alındı!</h3>
+            <p class="text-gray-500 dark:text-gray-400 mb-6">Randevunuz başarıyla oluşturuldu. Detaylar SMS olarak iletilecektir.</p>
+            <button onclick="closeSuccessModal()" class="w-full bg-brand text-white py-3 rounded-xl font-medium hover:bg-brand-light transition-colors">
+                Tamam
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Tema Değiştirme (Dark/Light Mode)
+        const themeToggle = document.getElementById('themeToggle');
+        const themeToggleMobile = document.getElementById('themeToggleMobile');
+        const html = document.documentElement;
+
+        function toggleTheme() {
+            html.classList.toggle('dark');
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Mobil Menü
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        // Menü linklerine tıklandığında menüyü kapat
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Scroll Animasyonları (Reveal)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Sayfa yüklendiğinde tetikle
+
+        // Randevu Formu Gönderimi
+        const bookingForm = document.getElementById('bookingForm');
+        const successOverlay = document.getElementById('successOverlay');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Form verileri burada backend'e (örn: Firebase) gönderilebilir
+            successOverlay.classList.add('show');
+            bookingForm.reset();
+        });
+
+        function closeSuccessModal() {
+            successOverlay.classList.remove('show');
+        }
+    </script>
+</body>
+</html>
